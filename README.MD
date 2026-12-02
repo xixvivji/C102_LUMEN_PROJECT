@@ -1,6 +1,3 @@
-<br>
-<br>
-
 <div align="center">
 
 # 🦯 SmartCane
@@ -14,8 +11,12 @@
 
 </div>
 
-<br>
-<br>
+## 김지원의 기여
+
+- 실제 보행 환경에서 영상을 촬영하고 인식 결과를 비교했습니다. 카메라 시점에 따라 보도와 차도의 구분이 달라지는 사례를 바탕으로 학습용 영상의 선별 기준을 조정했습니다. [세그멘테이션 비교 사진](https://github.com/xixvivji/C102_LUMEN_PROJECT/tree/05a6a2ef4c3d2ff6f8ef99a0445e7776b47c31bc/docs/images/ai/segmentation)
+- k3s 환경에서 서비스 상태를 수집하고 모니터링 알림 기준을 조정했습니다. 보행 방향과 음성 안내가 맞물리는 부분도 수정했습니다. [모니터링 알림 변경](https://github.com/xixvivji/C102_LUMEN_PROJECT/commit/396e4e9ee1b34590da40cad3a359223ee83660bd)
+
+![Android 앱의 기본 보행 화면 · 안전 보행을 켜기 전](<docs/images/screenshots/sc1_safety_off.jpg>)
 
 ---
 
