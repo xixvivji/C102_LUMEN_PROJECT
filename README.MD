@@ -16,7 +16,18 @@
 - 실제 보행 환경에서 영상을 촬영하고 인식 결과를 비교했습니다. 카메라 시점에 따라 보도와 차도의 구분이 달라지는 사례를 바탕으로 학습용 영상의 선별 기준을 조정했습니다. [세그멘테이션 비교 사진](https://github.com/xixvivji/C102_LUMEN_PROJECT/tree/05a6a2ef4c3d2ff6f8ef99a0445e7776b47c31bc/docs/images/ai/segmentation)
 - k3s 환경에서 서비스 상태를 수집하고 모니터링 알림 기준을 조정했습니다. 보행 방향과 음성 안내가 맞물리는 부분도 수정했습니다. [모니터링 알림 변경](https://github.com/xixvivji/C102_LUMEN_PROJECT/commit/396e4e9ee1b34590da40cad3a359223ee83660bd)
 
+| 초기 모델의 보행로 분류 | SegFormer + SLAM의 보행로 분류 |
+| --- | --- |
+| <img src="docs/images/ai/segmentation/bad3.jpg" width="180" alt="초기 모델에서 보도와 그 주변이 여러 색으로 나뉜 추론 화면"> | <img src="docs/images/ai/segmentation/good3.jpg" width="180" alt="보도, 점자블록, 차도가 서로 다른 색으로 표시된 추론 화면"> |
+
+서로 다른 장면에서 얻은 정성 비교입니다. 영상을 선별할 때는 카메라에 보도와 차도의 경계가 어떻게 담기는지 확인했습니다.
+
+<details>
+<summary>Android 앱의 기본 보행 화면 보기</summary>
+
 ![Android 앱의 기본 보행 화면 · 안전 보행을 켜기 전](<docs/images/screenshots/sc1_safety_off.jpg>)
+
+</details>
 
 ---
 
@@ -452,9 +463,11 @@ SmartCane은 **손목 착용형 진동 피드백 디바이스**를 함께 사용
 
 <br>
 
-> 시스템 아키텍처 이미지를 `docs/images/system.png` 경로에 추가해 주세요.
-
-<!-- ![system architecture](docs/images/system.png) -->
+| 구성 | 역할 |
+| --- | --- |
+| Android 앱 | 카메라 프레임에서 보행 영역과 장애물을 인식하고 음성으로 안내합니다. [온디바이스 분류 구현](SmartCane/app/src/main/java/com/ssafy/smartcane/segformer/inference/LiteRtSegFormerSegmenter.kt) |
+| Spring Boot · k3s | Spring Boot 백엔드를 워커 노드에서 실행하고, Tailscale로 제어 노드와 워커를 연결합니다. [백엔드 구성](backend/README.md) · [클러스터 구성](infra/k3s/cicd/ARCHITECTURE.md) |
+| 모니터링 | Prometheus로 상태를 수집하고 Grafana에서 노드와 파드를 확인합니다. 알림은 Alertmanager에서 관리합니다. [모니터링 설정](infra/k3s/platform/monitoring/README.md) |
 
 <br>
 <br>
